@@ -10,7 +10,7 @@ Production-ready MVP for a photography studio website: public gallery, pricing p
 
 ---
 
-## Run locally (without Docker)
+## Run locally 
 
 ### 1. MySQL (WAMP)
 
@@ -23,7 +23,6 @@ Production-ready MVP for a photography studio website: public gallery, pricing p
 ```bash
 cd backend
 cp .env.example .env
-# Edit .env: set DB_HOST/DB_USER/DB_PASSWORD/DB_NAME and JWT_SECRET (min 32 chars)
 npm install
 npm run dev
 ```
@@ -45,7 +44,7 @@ Default credentials: **admin@studio.com** / **admin123**. Override with env: `AD
 ```bash
 cd frontend
 cp .env.example .env
-# Optional: set VITE_API_URL=http://localhost:5000/api if not using Vite proxy
+
 npm install
 npm run dev
 ```
@@ -54,36 +53,6 @@ App runs at **http://localhost:5173**.
 
 - **Public:** Home, Gallery, Packages, Booking, Contact  
 - **Admin:** http://localhost:5173/admin/login (e.g. admin@studio.com / admin123 after seeding)
-
----
-
-## Run with Docker
-
-1. Copy env (optional):
-   ```bash
-   cp .env.example .env
-   ```
-   Set at least `JWT_SECRET` for production.
-
-2. Start DB + API:
-   ```bash
-   docker compose up -d
-   ```
-   - DB: port **3306**, user/password/db from `.env` (defaults: studio / studio_secret / photography_studio).  
-   - Schema is applied automatically via `backend/scripts/init-db.sql` on first run.  
-   - API: **http://localhost:5000**.
-
-3. Create admin (first time only), from project root:
-   ```bash
-   docker compose exec backend node scripts/seed-admin.js
-   ```
-   Default: **admin@studio.com** / **admin123**. Set `ADMIN_EMAIL` / `ADMIN_PASSWORD` in the container if needed.
-
-4. Run the frontend on your machine (not in Docker for dev):
-   ```bash
-   cd frontend && npm install && npm run dev
-   ```
-   Set `VITE_API_URL=http://localhost:5000/api` in `frontend/.env` so it talks to the API in Docker.
 
 ---
 
